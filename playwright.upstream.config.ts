@@ -23,10 +23,13 @@ const fixtures = new Set(
 const hasFixture = (name: string, framework: string) =>
   fixtures.has(`${name}:${framework}`)
 
+// agent.rules compares each page with React's, which the playground doesn't
+// render. Upstream runs it on its main framework projects only.
 const specFiles = readdirSync(specRoot).filter(
   (file) =>
     file.endsWith(".spec.ts") &&
-    !/\.(kitchen-sink|counts|ssr)\.spec\.ts$/.test(file)
+    !/\.(kitchen-sink|counts|ssr)\.spec\.ts$/.test(file) &&
+    file !== "agent.rules.spec.ts"
 )
 
 const specsFor = (framework: string) =>
