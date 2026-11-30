@@ -1,3 +1,5 @@
+import { registerDestructor } from "@ember/destroyable"
+import type Owner from "@ember/owner"
 import { on } from "@ember/modifier"
 import Component from "@glimmer/component"
 import { tracked } from "@glimmer/tracking"
@@ -23,6 +25,21 @@ export default class CarouselFixture extends Component {
   @tracked action = ""
   @tracked reason = ""
   @tracked rested = ""
+  @tracked disabled = false
+
+  constructor(owner: Owner, args: object) {
+    super(owner, args)
+    // ?disabled-media turns the carousel off while its query matches.
+    const media = this.settings.disabledMedia
+    if (media) {
+      const change = () => (this.disabled = media.matches)
+      change()
+      media.addEventListener("change", change)
+      registerDestructor(this, () =>
+        media.removeEventListener("change", change)
+      )
+    }
+  }
 
   get style() {
     return htmlSafe(`--per-view: ${this.settings.perView}`)
@@ -70,6 +87,7 @@ export default class CarouselFixture extends Component {
         @skipSnaps={{this.o.skipSnaps}}
         @dragFree={{this.o.dragFree}}
         @page={{this.pageValue}}
+        @disabled={{this.disabled}}
         @controller={{this.controller}}
         @onPageChange={{this.onPageChange}}
         @onPageChangeComplete={{this.onPageChangeComplete}}
