@@ -4,7 +4,7 @@ UI SDK for Ember. A library of behaviors to build your components, rendered as G
 
 Install with `pnpm add ember-ui-sdk`. Each component has its own entry point, such as `ember-ui-sdk/tabs`.
 
-It renders the same `@ui-sdk/core` behaviors as `@ui-sdk/react`, `vue`, `svelte`, `solid` and `web`: keyboard navigation, focus, selection, dismissal, popups and the ARIA they need. You write the markup and styles. State shows up as data attributes and CSS variables.
+It renders the same `@ui-sdk/core` behaviors as `@ui-sdk/react`, `vue`, `svelte`, `solid`, `web` and `angular`: keyboard navigation, focus, selection, dismissal, popups and the ARIA they need. You write the markup and styles. State shows up as data attributes and CSS variables.
 
 ```gts
 import { Tabs } from "ember-ui-sdk/tabs"
