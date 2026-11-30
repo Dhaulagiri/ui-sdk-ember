@@ -117,7 +117,7 @@ The group owns which toggles are pressed, so a toggle's own `@pressed` and `@def
 
 ## Single Selection
 
-Without `@multiple`, pressing a toggle unpresses the others. Pressing the pressed toggle again clears the selection, unless you set `@deselectable={{false}}`, as this alignment group does. `@deselectable` doesn't choose an initial value for you, so pair it with `@defaultValue`.
+Without `@multiple`, pressing a toggle unpresses the others. Pressing the pressed toggle again clears the selection, unless you set `@deselectable={{false}}`, as this alignment group does. `@deselectable` doesn't choose an initial value for you, so pair it with `@defaultValue`. It only limits what people can do: the controller's `setValue([])` still clears the group.
 
 ```glimmer-ts title="group-single.gts"
 import { array } from "@ember/helper"

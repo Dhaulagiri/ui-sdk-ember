@@ -1217,7 +1217,7 @@ Describes loading and failures. Renders a `div` with the status role.
 
 ### CommandEmpty
 
-Shows while no command matches. Renders a `div`.
+Shows while no command matches, and screen readers read it when it appears. Renders a `div` with the status role.
 
 ### CommandList
 
@@ -1376,7 +1376,7 @@ Callbacks get the new state first, then the details. A controlled `@value`, `@qu
 | Argument         | On            | Receives                                                                               |
 | ---------------- | ------------- | -------------------------------------------------------------------------------------- |
 | `@onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](#reasons) and its `index`    |
-| `@onQueryChange` | `Command`     | `(query, details)`: the new text, and the [reason](#reasons)                           |
+| `@onQueryChange` | `Command`     | `(query, details)`: the new text, the [reason](#reasons) and whether it's still `composing`                           |
 | `@onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](#reasons)                          |
 | `@onAction`      | `Command`     | `(value, { event })`: the command that ran. Return a Promise to mark it pending        |
 | `@onLoadMore`    | `Command`     | `()`, when the last command is reached                                                 |

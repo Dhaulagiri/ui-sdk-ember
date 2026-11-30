@@ -1586,7 +1586,7 @@ Callbacks get the new state first, then the details. A controlled value only upd
 
 | Argument                | On             | Receives                                                     |
 | ----------------------- | -------------- | ------------------------------------------------------------ |
-| `@onValueChange`        | `Autocomplete` | `(value, details)`: the new text, and the [reason](#reasons) |
+| `@onValueChange`        | `Autocomplete` | `(value, details)`: the new text, the [reason](#reasons) and whether it's still `composing` |
 | `@onOpenChange`         | `Autocomplete` | `(open, details)`: the new state, and the [reason](#reasons) |
 | `@onOpenChangeComplete` | `Autocomplete` | `(open)`, after the animation                                |
 | `@onSubmit`             | `Autocomplete` | `(value, { event })`: the text, when Enter submits           |

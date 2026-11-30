@@ -140,7 +140,7 @@ Place text or buttons around an input with `InputGroup`. Pressing the group's te
 
 ## Clear Button
 
-`g.Clear` shows while the input has text it can clear. Pressing it empties the value, reports `clear-press` and returns focus to the input.
+`g.Clear` shows while the input has text it can clear. Pressing it empties the value, reports `clear-press` and returns focus to the input. Escape in a filled input clears it the same way, so a dialog around it closes only once the input is empty.
 
 ```gts
 <InputGroup as |g|>

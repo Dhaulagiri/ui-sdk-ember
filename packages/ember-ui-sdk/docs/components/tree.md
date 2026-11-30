@@ -493,7 +493,7 @@ Press Space on Vue, then on Frontend. Frontend is mixed while only some of its i
 
 ## Links
 
-Set `@mode="none"` for a navigation tree, then render labels as links. `@current` identifies the current page with `aria-current="page"`, expands its ancestors, and gives it the initial Tab stop. Update it when your route changes.
+Set `@mode="none"` for a navigation tree, then render labels as links. `@current` identifies the current page with `aria-current="page"`, expands its ancestors, and gives it the initial Tab stop. Update it when your route changes. A tree written with `t.Item` parts only knows an item once it renders, and a collapsed branch doesn't render its children. List the current page's ancestors in `@defaultExpanded` too, or set `@keepMounted={{true}}`.
 
 ```glimmer-ts title="links.gts"
 import Component from "@glimmer/component"
