@@ -67,6 +67,20 @@ Pass `@render={{true}}` to a link to render your router's link component in its 
 
 Choose a link to update the current page without reloading the example.
 
+## Link and Panel
+
+A top-level item can link to its section's page and open a panel too. Put the link and a small trigger next to each other in the item. The link goes to the page, and the trigger opens the panel on hover, from the keyboard and on touch. Tab and the arrow keys reach both. Give the trigger a name of its own, since it may show only an arrow.
+
+```gts
+<l.Item @value="products" as |i|>
+  <i.Link href="/products">Products</i.Link>
+  <i.Trigger aria-label="More in Products">▾</i.Trigger>
+  <i.Content as |c|>
+    <c.Link href="/products/analytics">Analytics</c.Link>
+  </i.Content>
+</l.Item>
+```
+
 ## Icons
 
 Put a link's icon in a `c.LinkIcon`, before its text, like the With Icon panel in the menu at the top of the page. Screen readers skip it, so an SVG's `<title>`, an icon font's glyph or an emoji never joins the link's name.
@@ -141,6 +155,8 @@ An indicator sits under the open trigger, or under the top-level link with `@cur
   opacity: 1;
 }
 ```
+
+Give it `@followHover={{true}}` and it follows the top-level trigger or link under the pointer, then goes back to the open trigger or the current link when the pointer leaves the list.
 
 ## Viewport Placement
 
@@ -275,7 +291,7 @@ Pass the root's options as `@` arguments. `@value` is controlled with `@onValueC
 
 ### NavigationMenuIndicator
 
-The indicator takes no arguments of its own.
+`@followHover={{true}}` follows the top-level trigger or link under the pointer, and goes back to the open trigger or the current link when the pointer leaves the list.
 
 ### Controller
 

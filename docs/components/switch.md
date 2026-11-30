@@ -99,7 +99,7 @@ Press Continue with the switch off to see the error. Turn on Two-factor authenti
 
 ## Saving on Toggle
 
-To save a change before it shows, call `details.cancel()` in `@onCheckedChange` to keep the current value while the save runs. When it finishes, call `controller.setChecked(next, { reason: "imperative" })`, and let that reason through in the callback so the saved value commits.
+To save a change before it shows, call `details.cancel()` in `@onCheckedChange` to keep the current value while the save runs. When it finishes, call `controller.setChecked(next, { reason: "imperative" })`, and let that reason through in the callback so the saved value commits. An agent's change reports `"imperative"` too, with `source` set to `"agent"`, so the example checks `source` and saves it like any other change.
 
 The example ignores presses while a save is running, and shows a spinner in the thumb. `aria-busy` tells assistive technology the switch is busy; the callback is what blocks another change.
 

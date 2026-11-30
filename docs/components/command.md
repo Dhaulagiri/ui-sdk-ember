@@ -197,7 +197,7 @@ Describes loading and failures. Renders a `div` with the status role.
 
 ### CommandEmpty
 
-Shows while no command matches. Renders a `div`.
+Shows while no command matches, and screen readers read it when it appears. Renders a `div` with the status role.
 
 ### CommandList
 
@@ -231,14 +231,14 @@ Create one with `createCommandController()` and pass it as `@controller`.
 
 Callbacks get the new state first, then the details. A controlled `@value`, `@query` or `@pages` only updates when its callback wasn't canceled.
 
-| Argument         | On            | Receives                                                                                                                            |
-| ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `@onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](https://ui-sdk.dev/docs/react/components/command#reasons) and its `index` |
-| `@onQueryChange` | `Command`     | `(query, details)`: the new text, and the [reason](https://ui-sdk.dev/docs/react/components/command#reasons)                        |
-| `@onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](https://ui-sdk.dev/docs/react/components/command#reasons)                       |
-| `@onAction`      | `Command`     | `(value, { event })`: the command that ran. Return a Promise to mark it pending                                                     |
-| `@onLoadMore`    | `Command`     | `()`, when the last command is reached                                                                                              |
-| `@onSelect`      | `CommandItem` | `(event)`: before `@onAction`. `preventDefault()` skips it. A Promise marks it pending                                              |
+| Argument         | On            | Receives                                                                                                                                    |
+| ---------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](https://ui-sdk.dev/docs/react/components/command#reasons) and its `index`         |
+| `@onQueryChange` | `Command`     | `(query, details)`: the new text, the [reason](https://ui-sdk.dev/docs/react/components/command#reasons) and whether it's still `composing` |
+| `@onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](https://ui-sdk.dev/docs/react/components/command#reasons)                               |
+| `@onAction`      | `Command`     | `(value, { event })`: the command that ran. Return a Promise to mark it pending                                                             |
+| `@onLoadMore`    | `Command`     | `()`, when the last command is reached                                                                                                      |
+| `@onSelect`      | `CommandItem` | `(event)`: before `@onAction`. `preventDefault()` skips it. A Promise marks it pending                                                      |
 
 ## Accessibility
 

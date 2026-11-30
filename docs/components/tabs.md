@@ -57,6 +57,39 @@ Set `@orientation="vertical"` to use Up and Down Arrow instead. Style the list a
 
 Focus General, then press Down Arrow to choose Security. Up Arrow moves back through the vertical list.
 
+To change the orientation with the layout, like a column beside the panels on wide screens and a row above them on phones, set `@orientation` from a media query. The arrow keys follow it.
+
+```gts
+import { registerDestructor } from "@ember/destroyable"
+import type Owner from "@ember/owner"
+import Component from "@glimmer/component"
+import { tracked } from "@glimmer/tracking"
+import { Tabs } from "ember-ui-sdk/tabs"
+
+export default class Settings extends Component {
+  @tracked isWide = false
+
+  constructor(owner: Owner, args: object) {
+    super(owner, args)
+    const query = matchMedia("(min-width: 768px)")
+    const update = () => (this.isWide = query.matches)
+    update()
+    query.addEventListener("change", update)
+    registerDestructor(this, () => query.removeEventListener("change", update))
+  }
+
+  <template>
+    <Tabs
+      @defaultValue="account"
+      @orientation={{if this.isWide "vertical" "horizontal"}}
+      as |t|
+    >
+      {{! List and panels. }}
+    </Tabs>
+  </template>
+}
+```
+
 ## Disabled
 
 Add `@disabled={{true}}` to a tab to prevent selection. Arrow keys can still focus it so people can discover it.
@@ -97,7 +130,7 @@ Focus Year and press Right Arrow. Focus stays at the end because looping is off.
 
 ## Indicator
 
-`t.Indicator` measures the selected tab. Position it inside a relative tab list and use its [CSS variables](#tabsindicator) to make a marker that follows the selection. It measures again when a tab or the list changes size.
+`t.Indicator` measures the selected tab. Position it inside a relative tab list and use its [CSS variables](#tabsindicator) to make a marker that follows the selection. It measures again when a tab or the list changes size. It gets `data-visible` once it has a position. Until then its variables are unset, so hide it while it's `:not([data-visible])`.
 
 ```css
 [data-slot="tabs-list"] {
@@ -121,13 +154,15 @@ Focus Year and press Right Arrow. Focus stays at the end because looping is off.
 
 Add transitions for the properties you animate. Skip them while `data-activation-direction="none"` to avoid animating the first placement.
 
+Give it `@followHover={{true}}` and it follows the tab under the pointer instead, then goes back to the selected tab when the pointer leaves the list. The same marker becomes a hover highlight.
+
 [tabs/indicator](../../examples/components/tabs/ember/indicator.gts)
 
 Choose Podcasts, then choose Vertical. The same indicator measures and follows the selected tab in either layout.
 
 ## Keep Mounted
 
-Panels normally unmount when another tab is selected. Add `@keepMounted={{true}}` to a panel to keep its content hidden in the page, preserving local state such as a draft.
+Panels normally unmount when another tab is selected. Add `@keepMounted={{true}}` to a panel to keep its content hidden in the page, preserving local state such as a draft. When an agent selects another tab, the panel a person was on stays mounted and hidden as well, so a draft they typed there isn't lost. It unmounts once a person selects that tab and leaves it.
 
 [tabs/keep-mounted](../../examples/components/tabs/ember/keep-mounted.gts)
 
@@ -233,7 +268,7 @@ The list takes no options of its own, only the attributes of the element it rend
 
 ### TabsIndicator
 
-The indicator takes no arguments of its own. Its [CSS variables](#tabsindicator) hold the selected tab's box.
+`@followHover={{true}}` follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list. Its [CSS variables](#tabsindicator) hold the selected tab's box.
 
 ### Controller
 
