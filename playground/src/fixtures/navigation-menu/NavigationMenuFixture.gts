@@ -1,6 +1,7 @@
 import Component from "@glimmer/component"
 import { tracked } from "@glimmer/tracking"
 import { NavigationMenu } from "ember-ui-sdk/navigation-menu"
+import { indicatorOptions } from "tests/fixtures/page.ts"
 import {
   navigationMenuAction,
   navigationMenuFixture as fixture,
@@ -12,6 +13,7 @@ export default class NavigationMenuFixture extends Component {
   fixture = fixture
   options = navigationMenuOptions()
   layout = navigationMenuLayout()
+  indicator = indicatorOptions()
   @tracked action = ""
 
   get listClass() {
@@ -95,7 +97,10 @@ export default class NavigationMenuFixture extends Component {
             >{{this.fixture.link.label}}</i.Link>
           </l.Item>
         </n.List>
-        <n.Indicator class="nav-indicator" />
+        <n.Indicator
+          class="nav-indicator"
+          @followHover={{this.indicator.followHover}}
+        />
         {{#if this.layout.viewport}}
           <n.Viewport
             class="nav-viewport"
