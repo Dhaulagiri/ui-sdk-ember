@@ -43,7 +43,7 @@ The classic-addon shim supports discovery by Ember CLI with ember-auto-import 2.
 | Element refs and actions | The `attach` modifier from `ember-ui-sdk/primitive`                       |
 | Your own components      | `createParts`, `usePrimitive`, `usePart` from `ember-ui-sdk/primitive`    |
 
-Every component in `@ui-sdk/core` is ported (51), with Shortcuts, Preferences and the overlay host for `toast()` and `confirm()`. Server rendering isn't supported.
+Every component in `@ui-sdk/core` is ported (51), with Shortcuts, Preferences and the overlay host for `toast()` and `confirm()`. Core's utilities are re-exported as in the other packages: `ember-ui-sdk/color`, `date`, `gesture`, `history`, `image`, `number` and `text-match`. Server rendering isn't supported.
 
 ## Docs
 
