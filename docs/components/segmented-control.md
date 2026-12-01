@@ -46,7 +46,7 @@ Name the control with `aria-label`, or put it in a [Field](./field.md) whose lab
 
 ## Indicator
 
-`s.Indicator` measures the checked item. Position it inside the control and use its [CSS variables](https://ui-sdk.dev/docs/react/components/segmented-control#segmentedcontrolindicator) to draw the background that slides to the choice. It measures again when an item or the control changes size, and has no box while nothing is checked.
+`s.Indicator` measures the checked item. Position it inside the control and use its [CSS variables](https://ui-sdk.dev/docs/react/components/segmented-control#segmentedcontrolindicator) to draw the background that slides to the choice. It measures again when an item or the control changes size, and has no box while nothing is checked. It gets `data-visible` once it has a position. Until then its variables are unset, so hide it while it's `:not([data-visible])`.
 
 ```css
 [data-slot="segmented-control"] {
@@ -72,6 +72,8 @@ Name the control with `aria-label`, or put it in a [Field](./field.md) whose lab
 ```
 
 Skip the transitions while `data-activation-direction` is `"none"`, so the indicator doesn't slide in on its first placement. After that it says which way the checked item moved: `left`, `right`, `up` or `down`.
+
+Give it `@followHover={{true}}` and it follows the item under the pointer instead, then goes back to the checked item when the pointer leaves the control. It passes over disabled items.
 
 ## Vertical
 
@@ -128,6 +130,10 @@ Each part has a `data-slot`, such as `segmented-control-item`, and its state att
 The tables of options, state, data attributes, CSS variables and tested behavior are the same in every framework, with options passed as `@arguments` in Ember. See the [segmented-control reference](https://ui-sdk.dev/docs/react/components/segmented-control) in the upstream docs.
 
 Options and callbacks are passed as arguments, such as `@value` and `@onValueChange`. Every part also takes `@render`.
+
+### SegmentedControlIndicator
+
+`@followHover={{true}}` follows the item under the pointer, and goes back to the checked item when the pointer leaves the control.
 
 ### Controller
 

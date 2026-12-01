@@ -178,7 +178,7 @@ Click anywhere on the Pro card to choose it. Arrow keys move the selection betwe
 
 ## Fieldset and Legend
 
-Use a `fieldset` with a `legend` to describe a set of choices together. Connect the group to the legend with `aria-labelledby`, and to the description with `aria-describedby`.
+Use a `fieldset` with a `legend` to describe a set of choices together. The legend names the group, so it needs no label of its own. Connect the group to the description with `aria-describedby`.
 
 ```glimmer-ts title="legend.gts"
 import { FieldSet } from "ember-ui-sdk/field"

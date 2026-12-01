@@ -277,6 +277,8 @@ The selection, text, and popup have separate values:
 
 Control only the values you need. Change callbacks include a reason and `details.cancel()` to reject the request. Choosing an item writes its label into the input, and a canceled choice keeps the current one. Closing without choosing restores the value’s label unless custom values are allowed.
 
+While an input method composes text, like a Japanese conversion or a dead key's accent, the list keeps its filter and `@onQueryChange` gets `details.composing: true`. Search a server once it's `false`; async options wait for that on their own.
+
 Focus leaving the input closes the popup with the reason `focus-out`, even when code moves it, like a notice that takes focus. To keep the popup open, cancel that close in `@onOpenChange`.
 
 [combobox/controlled](../../examples/components/combobox/ember/controlled.gts)
@@ -408,7 +410,7 @@ Announces loading, errors and result counts. Renders a `div` with the status rol
 
 ### ComboboxEmpty
 
-Shows while no option matches. Renders a `div`.
+Shows while no option matches, and screen readers read it when it appears. Renders a `div` with the status role.
 
 ### ComboboxList
 
@@ -452,16 +454,16 @@ Every write method takes an optional `{ reason, event }`, passed to the change c
 
 Callbacks get the new state first, then the details. A controlled value only updates when the change callback wasn't canceled.
 
-| Argument                | On               | Receives                                                                                                       |
-| ----------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
-| `@onValueChange`        | `Combobox`       | `(value, details)`: the new value, and the [reason](https://ui-sdk.dev/docs/react/components/combobox#reasons) |
-| `@onQueryChange`        | `Combobox`       | `(query, details)`: the new text, and the [reason](https://ui-sdk.dev/docs/react/components/combobox#reasons)  |
-| `@onOpenChange`         | `Combobox`       | `(open, details)`: the new state, and the [reason](https://ui-sdk.dev/docs/react/components/combobox#reasons)  |
-| `@onOpenChangeComplete` | `Combobox`       | `(open)`, after the animation                                                                                  |
-| `@onHighlight`          | `Combobox`       | `(value, { index, event })`: the highlighted item and its row                                                  |
-| `@onLoadMore`           | `Combobox`       | `()`, when the last item is reached                                                                            |
-| `@onDismissAttempt`     | `Combobox`       | `({ reason, event })`, when a dismissal was refused                                                            |
-| `@onCreate`             | `ComboboxCreate` | `(query)`: the text. Return a Promise to mark it pending                                                       |
+| Argument                | On               | Receives                                                                                                                                     |
+| ----------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@onValueChange`        | `Combobox`       | `(value, details)`: the new value, and the [reason](https://ui-sdk.dev/docs/react/components/combobox#reasons)                               |
+| `@onQueryChange`        | `Combobox`       | `(query, details)`: the new text, the [reason](https://ui-sdk.dev/docs/react/components/combobox#reasons) and whether it's still `composing` |
+| `@onOpenChange`         | `Combobox`       | `(open, details)`: the new state, and the [reason](https://ui-sdk.dev/docs/react/components/combobox#reasons)                                |
+| `@onOpenChangeComplete` | `Combobox`       | `(open)`, after the animation                                                                                                                |
+| `@onHighlight`          | `Combobox`       | `(value, { index, event })`: the highlighted item and its row                                                                                |
+| `@onLoadMore`           | `Combobox`       | `()`, when the last item is reached                                                                                                          |
+| `@onDismissAttempt`     | `Combobox`       | `({ reason, event })`, when a dismissal was refused                                                                                          |
+| `@onCreate`             | `ComboboxCreate` | `(query)`: the text. Return a Promise to mark it pending                                                                                     |
 
 ## Accessibility
 

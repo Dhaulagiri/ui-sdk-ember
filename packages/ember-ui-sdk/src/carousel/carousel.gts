@@ -42,6 +42,8 @@ class Carousel extends Component<{
     dragFree?: boolean
     /** Whether swiping, dragging and scrolling move the slides. */
     drag?: boolean
+    /** Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide. */
+    disabled?: boolean
     /** Pages the carousel from anywhere, and connects parts outside it. */
     controller?: object
     /** Logs every state change with its reason. */

@@ -1,5 +1,6 @@
 import Component from "@glimmer/component"
 import { tracked } from "@glimmer/tracking"
+import type { ChangeSource } from "@ui-sdk/core"
 import { Switch, createSwitchController } from "ember-ui-sdk/switch"
 import { LoaderCircle } from "lucide"
 import { icon } from "../../../shared/ember/icon"
@@ -15,9 +16,9 @@ export default class Async extends Component {
 
   onCheckedChange = (
     next: boolean,
-    details: { reason: string; cancel: () => void }
+    details: { reason: string; source: ChangeSource; cancel: () => void }
   ) => {
-    if (details.reason === "imperative") {
+    if (details.reason === "imperative" && details.source !== "agent") {
       return
     }
     details.cancel()

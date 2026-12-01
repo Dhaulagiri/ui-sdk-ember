@@ -1900,7 +1900,7 @@ Callbacks get the new state first, then the details.
 | `@onOpenChange`         | `Select` | `(open, details)`: the new state, and the [reason](#reasons)    |
 | `@onOpenChangeComplete` | `Select` | `(open)`, after the animation                                   |
 | `@onHighlight`          | `Select` | `(value, { index, event })`: the highlighted item and its row   |
-| `@onQueryChange`        | `Select` | `(query, details)`: the search text, and the [reason](#reasons) |
+| `@onQueryChange`        | `Select` | `(query, details)`: the search text, the [reason](#reasons) and whether it's still `composing` |
 | `@onLoadMore`           | `Select` | `()`, when the last item is reached                             |
 | `@onDismissAttempt`     | `Select` | `({ reason, event })`, when a dismissal was refused             |
 
