@@ -1,5 +1,14 @@
 # ember-ui-sdk
 
+## 0.3.1
+
+### Patch Changes
+
+- 6739731: Carousel takes `@disabled`, which turns it off for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.
+- 02d4b70: Depend on `@ui-sdk/core` 0.1.0-beta.17, which brings its fixes from beta.14 to beta.17. Tabs scroll a clicked or arrowed-to tab into view, an Alert Dialog marks its other Close parts disabled while a close action runs, and a Popover's form no longer submits the form around it. The agent bridge finds a step's component behind closed tabs, sections and pages, `query` takes `closed` and `from`, `act` takes a `signal`, and a value change a callback cancels now fails its step. The docs in `ember-ui-sdk/docs` cover these, and add a page on running the model on your server.
+- 6739731: Depend on `@ui-sdk/core` 0.1.0-beta.23, which brings its fixes from beta.14 to beta.23. The Tabs, Segmented Control and Navigation Menu indicators take `@followHover` and get `data-visible` once placed, and the query callbacks of Combobox, Select and Command report `details.composing` while an input method composes.
+- 182c5d1: Core's utilities have entries, as in the other ui-sdk packages: `ember-ui-sdk/color`, `ember-ui-sdk/date`, `ember-ui-sdk/gesture`, `ember-ui-sdk/history`, `ember-ui-sdk/image`, `ember-ui-sdk/number` and `ember-ui-sdk/text-match` re-export `@ui-sdk/core`'s.
+
 ## 0.3.2
 
 ### Patch Changes
