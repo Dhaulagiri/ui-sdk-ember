@@ -1,5 +1,18 @@
 # ember-ui-sdk
 
+## 0.4.0
+
+### Minor Changes
+
+- 71a3bf2: Select yields `ScrollUpArrow` and `ScrollDownArrow`, which scroll its list while the pointer rests on them and hide at the list's ends.
+- 71a3bf2: Slider takes `@thumbAlignment="edge"` to keep its thumbs inside the track at `min` and `max`.
+
+### Patch Changes
+
+- 71a3bf2: Depend on `@ui-sdk/core` 0.1.0-beta.24. Popups take `inline-start` and `inline-end` as a side, Calendar and Date Picker take a two-letter weekday format, a carousel's state has `canPrevious` and `canNext`, and `@ui-sdk/core/layer.css` declares the `ui-sdk` layer for Tailwind CSS. It also brings core's fixes to carousels, menus, scroll areas, dialogs in forms, typed dates and agent actions.
+- 71a3bf2: OTP Input sends `@ariaBusy`, `@ariaRequired`, `@ariaErrormessage` and `@ariaDetails` to its input, like its other aria arguments.
+- 71a3bf2: Re-export the `SelectSharedOptions`, `ComboboxSharedOptions` and `ListboxSharedOptions` types from core.
+
 ## 0.3.1 (December 5)
 
 Published after 0.3.2, as 0.3.1 again: a stale `package.json` had set the version back to 0.3.0. These changes are newer than 0.3.2's.
