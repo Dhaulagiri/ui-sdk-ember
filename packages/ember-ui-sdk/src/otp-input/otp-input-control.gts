@@ -16,6 +16,10 @@ class OTPInputControl extends Component<
       ariaLabelledby?: string
       ariaDescribedby?: string
       ariaInvalid?: boolean | "true" | "false"
+      ariaBusy?: boolean | "true" | "false"
+      ariaRequired?: boolean | "true" | "false"
+      ariaErrormessage?: string
+      ariaDetails?: string
     }
   >
 > {
@@ -32,6 +36,10 @@ class OTPInputControl extends Component<
         aria-labelledby={{@ariaLabelledby}}
         aria-describedby={{@ariaDescribedby}}
         aria-invalid={{@ariaInvalid}}
+        aria-busy={{@ariaBusy}}
+        aria-required={{@ariaRequired}}
+        aria-errormessage={{@ariaErrormessage}}
+        aria-details={{@ariaDetails}}
         ...attributes
         {{this.part.modifier}}
         {{@fieldModifier}}
