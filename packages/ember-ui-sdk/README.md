@@ -4,7 +4,7 @@ UI SDK for Ember. A library of behaviors to build your components, rendered as G
 
 Install with `pnpm add ember-ui-sdk`. Each component has its own entry point, such as `ember-ui-sdk/tabs`.
 
-It renders the same `@ui-sdk/core` behaviors as `@ui-sdk/react`, `vue`, `svelte`, `solid` and `web`: keyboard navigation, focus, selection, dismissal, popups and the ARIA they need. You write the markup and styles. State shows up as data attributes and CSS variables.
+It renders the same `@ui-sdk/core` behaviors as `@ui-sdk/react`, `vue`, `svelte`, `solid`, `web` and `angular`: keyboard navigation, focus, selection, dismissal, popups and the ARIA they need. You write the markup and styles. State shows up as data attributes and CSS variables.
 
 ```gts
 import { Tabs } from "ember-ui-sdk/tabs"
@@ -43,7 +43,7 @@ The classic-addon shim supports discovery by Ember CLI with ember-auto-import 2.
 | Element refs and actions | The `attach` modifier from `ember-ui-sdk/primitive`                       |
 | Your own components      | `createParts`, `usePrimitive`, `usePart` from `ember-ui-sdk/primitive`    |
 
-Every component in `@ui-sdk/core` is ported (51), with Shortcuts, Preferences and the overlay host for `toast()` and `confirm()`. Server rendering isn't supported.
+Every component in `@ui-sdk/core` is ported (51), with Shortcuts, Preferences and the overlay host for `toast()` and `confirm()`. Core's utilities are re-exported as in the other packages: `ember-ui-sdk/color`, `date`, `gesture`, `history`, `image`, `number` and `text-match`. Server rendering isn't supported.
 
 ## Docs
 

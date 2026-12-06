@@ -2,7 +2,7 @@
 
 Use unstyled Ember components with keyboard, focus, and screen reader support built in.
 
-These docs cover ui-sdk in Ember. Using another framework? See React, Vue, Svelte, Solid or Web Components. To build your own components from behaviors, see [Core](./core.md).
+These docs cover ui-sdk in Ember. Using another framework? See React, Vue, Svelte, Solid, Web Components or Angular. To build your own components from behaviors, see [Core](./core.md).
 
 `ember-ui-sdk` gives you Glimmer components such as Tabs, Popover, and Select, built on ui-sdk's behaviors. They handle interactions, focus, and ARIA attributes. You choose their markup and styles.
 

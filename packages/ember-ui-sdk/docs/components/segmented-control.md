@@ -62,7 +62,7 @@ Name the control with `aria-label`, or put it in a [Field](./field.md) whose lab
 
 ## Indicator
 
-`s.Indicator` measures the checked item. Position it inside the control and use its [CSS variables](#styling-indicator) to draw the background that slides to the choice. It measures again when an item or the control changes size, and has no box while nothing is checked.
+`s.Indicator` measures the checked item. Position it inside the control and use its [CSS variables](#styling-indicator) to draw the background that slides to the choice. It measures again when an item or the control changes size, and has no box while nothing is checked. It gets `data-visible` once it has a position. Until then its variables are unset, so hide it while it's `:not([data-visible])`.
 
 ```css
 [data-slot="segmented-control"] {
@@ -82,6 +82,8 @@ Name the control with `aria-label`, or put it in a [Field](./field.md) whose lab
   transition-duration: 200ms;
 }
 ```
+
+Give it `@followHover={{true}}` and it follows the item under the pointer instead, then goes back to the checked item when the pointer leaves the control. It passes over disabled items.
 
 ## Vertical
 

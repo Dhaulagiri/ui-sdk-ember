@@ -501,6 +501,8 @@ Check Open, or hover Export. The console logs each change and its reason.
 
 A toolbar, a chart or a long list can share one tooltip instead of rendering one per item. Connect the triggers and the tooltip to one `createTooltipController<Payload>()`, and the triggers can sit anywhere on the page. Each trigger passes a `@payload`, here its label, and the content reads it from its state. The content renders before the first open, so handle an `undefined` payload.
 
+When another trigger takes the open tooltip over, the tooltip moves to it. Add `left` and `top` to the content's `transition` to slide it there instead of jumping. Its first placement on open never animates, so it doesn't fly in from a corner.
+
 Only the trigger that opened the tooltip is described by it, so give each trigger a name of its own, like an `aria-label`. The controller's `open()` takes a payload and an `anchor` too, and on an open tooltip, `open({ payload })` replaces the payload, like another trigger taking it over. `@onPayloadChange` reports each change.
 
 ```glimmer-ts title="shared.gts"

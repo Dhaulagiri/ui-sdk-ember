@@ -5,11 +5,13 @@ import Component from "@glimmer/component"
 import { tracked } from "@glimmer/tracking"
 import { Menu } from "ember-ui-sdk/menu"
 import { NumberInput } from "ember-ui-sdk/number-input"
+import { Toggle } from "ember-ui-sdk/toggle"
 import { createToolbarController, Toolbar } from "ember-ui-sdk/toolbar"
 import {
   toolbarFixture as f,
   toolbarLocked,
   toolbarOptions,
+  toolbarRenderedToggle,
 } from "tests/fixtures/toolbar.ts"
 
 type Group = {
@@ -52,6 +54,8 @@ export default class ToolbarFixture extends Component {
   controller = createToolbarController()
   options = toolbarOptions()
   lockable = toolbarLocked()
+  // ?rendered-toggle: Spellcheck is a toolbar button that renders a Toggle.
+  renderedToggle = toolbarRenderedToggle()
   groups = [
     { ...f.style, multiple: true },
     { ...f.alignment, multiple: false },
@@ -157,17 +161,45 @@ export default class ToolbarFixture extends Component {
             @disabled={{this.locked}}
             as |tg|
           >
-            <tg.Toggle class="toggle" @onPressedChange={{this.onSpellcheck}}>
-              {{this.f.spellcheck.label}}
-            </tg.Toggle>
+            {{#if this.renderedToggle}}
+              <tg.Button @render={{true}} as |b|>
+                <Toggle
+                  @render={{true}}
+                  @onPressedChange={{this.onSpellcheck}}
+                  as |toggle|
+                >
+                  <button class="toggle" {{b.part}} {{toggle.part}}>
+                    {{this.f.spellcheck.label}}
+                  </button>
+                </Toggle>
+              </tg.Button>
+            {{else}}
+              <tg.Toggle class="toggle" @onPressedChange={{this.onSpellcheck}}>
+                {{this.f.spellcheck.label}}
+              </tg.Toggle>
+            {{/if}}
           </t.Group>
           <t.Group aria-label="Locked help" @disabled={{this.locked}} as |tg|>
             <tg.Link href={{this.f.help.href}}>{{this.f.help.label}}</tg.Link>
           </t.Group>
         {{else}}
-          <t.Toggle class="toggle" @onPressedChange={{this.onSpellcheck}}>
-            {{this.f.spellcheck.label}}
-          </t.Toggle>
+          {{#if this.renderedToggle}}
+            <t.Button @render={{true}} as |b|>
+              <Toggle
+                @render={{true}}
+                @onPressedChange={{this.onSpellcheck}}
+                as |toggle|
+              >
+                <button class="toggle" {{b.part}} {{toggle.part}}>
+                  {{this.f.spellcheck.label}}
+                </button>
+              </Toggle>
+            </t.Button>
+          {{else}}
+            <t.Toggle class="toggle" @onPressedChange={{this.onSpellcheck}}>
+              {{this.f.spellcheck.label}}
+            </t.Toggle>
+          {{/if}}
           <t.Link href={{this.f.help.href}}>{{this.f.help.label}}</t.Link>
         {{/if}}
       </Toolbar>

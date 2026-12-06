@@ -5,13 +5,17 @@ import {
   createSegmentedControlController,
   SegmentedControl,
 } from "ember-ui-sdk/segmented-control"
-import { segmentedControlOptions } from "tests/fixtures/page.ts"
+import {
+  indicatorOptions,
+  segmentedControlOptions,
+} from "tests/fixtures/page.ts"
 import { segmentedControlFixture } from "tests/fixtures/segmented-control.ts"
 
 export default class SegmentedControlFixture extends Component {
   fixture = segmentedControlFixture
   controller = createSegmentedControlController()
   options = segmentedControlOptions()
+  indicator = indicatorOptions()
   @tracked action = ""
   @tracked submitted = ""
 
@@ -48,7 +52,7 @@ export default class SegmentedControlFixture extends Component {
         @onValueChange={{this.onValueChange}}
         as |s|
       >
-        <s.Indicator />
+        <s.Indicator @followHover={{this.indicator.followHover}} />
         {{#each this.fixture.items key="value" as |item|}}
           <s.Item
             @value={{item.value}}

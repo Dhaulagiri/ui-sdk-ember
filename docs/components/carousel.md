@@ -64,7 +64,7 @@ Scroll vertically, or use the up and down controls.
 
 `@loop={{true}}` makes the slides go round. Next on the last page goes to the first, which comes in after the last, and a swipe, a drag or a wheel back from the first page reaches the last, with native scrolling all the way. Rotation always wraps.
 
-The slides take turns at the ends of the content with CSS `order` while the carousel rests, so the current page always has slides on both sides. They keep their place in the document, so screen readers and Tab follow the slides' own order. The content needs to lay its slides out in a row with even gaps, as flex and grid do, and hold a page of slides to either side of the current one. With fewer, like two slides one to a view, Next on the last page scrolls back to the first instead.
+The slides take turns at the ends of the content with CSS `order` while the carousel rests, so the current page always has slides on both sides. They keep their place in the document, so screen readers and Tab follow the slides' own order. The content needs to lay its slides out in a row with even gaps, as flex and grid do, and hold a page of slides to either side of the current one. With fewer, like two slides one to a view, Next on the last page scrolls back to the first instead. To move a card, like one that slides away as it leaves, transform an element inside its slide rather than the slide, and give the slide `overflow: clip`. The browser counts anything that moves past a slide when it measures how far the slides scroll, and the loop would wrap in the wrong place.
 
 [carousel/loop](../../examples/components/carousel/ember/loop.gts)
 
@@ -128,6 +128,8 @@ Start or stop rotation. Hover to pause it, or move keyboard focus inside to stop
 
 `--carousel-progress` on the root says how far the slides have scrolled, from 0 at the first page to 1 at the last, on every frame of a scroll or a spring, with no re-renders, so a progress bar can follow it in CSS. With `@loop`, it goes round from 0 to 1 and back to 0. The controller's `getProgress()` reads the same number.
 
+Each slide gets its own `--carousel-item-progress`, 0 while its page rests. It rises toward 1 as the slide waits a page ahead and falls toward -1 as it moves a page behind, so slides can fade, scale or tilt as they come and go in CSS. Read it as `var(--carousel-item-progress, 0)` so the first paint has a value too.
+
 `@onPageChangeComplete` runs once the slides come to rest on a page, after a spring, a drag or a scroll. Start work there that would stutter the motion, like loading the next slides' images.
 
 [carousel/progress](../../examples/components/carousel/ember/progress.gts)
@@ -138,7 +140,7 @@ Move through the slides. The progress bar follows the scroll position, and the c
 
 Pass `@page` and update it in `@onPageChange`, which also receives the reason. Pages count from 1. `@page` without a change handler is a starting value the carousel may change until you pass a new one.
 
-Every change carries a [reason](https://ui-sdk.dev/docs/react/components/carousel#reasons): `next-press` and `previous-press` for the parts, `item-press` for an indicator, `list-navigation` for arrow keys, `swipe` for a finger or a mouse drag, `scroll` for a wheel or trackpad, `timeout` for rotation and `imperative` from a controller. Call `details.cancel()` to stay on the page: a swipe or drag springs back. A controlled page that doesn't change scrolls back too.
+Every change carries a [reason](https://ui-sdk.dev/docs/react/components/carousel#reasons): `next-press` and `previous-press` for the parts, `item-press` for an indicator or a slide peeking in, `list-navigation` for arrow keys, `swipe` for a finger or a mouse drag, `scroll` for a wheel or trackpad, `timeout` for rotation and `imperative` from a controller. Call `details.cancel()` to stay on the page: a swipe or drag springs back. A controlled page that doesn't change scrolls back too.
 
 [carousel/controlled](../../examples/components/carousel/ember/controlled.gts)
 
@@ -156,11 +158,42 @@ Use the controls outside the carousel to change its page.
 
 ## Swipes and Drags
 
-Touch, trackpads and wheels scroll the viewport natively, with CSS scroll snap doing the paging. Native scrolling and snapping also work before JavaScript loads. A mouse or pen drags the slides too: they follow the pointer, stretch past the ends, and spring from the release velocity to the page a fling would reach. A drag that moved never clicks the link it started on, and fields inside slides keep their pointer.
+Touch, trackpads and wheels scroll the viewport natively, with CSS scroll snap doing the paging. Native scrolling and snapping also work before JavaScript loads. A mouse or pen drags the slides too: they follow the pointer, stretch past the ends, and spring from the release velocity to the page a fling would reach. A drag that moved never clicks the link it started on, and fields inside slides keep their pointer. A press on a slide peeking in at the edge pages to it.
 
 Without `@skipSnaps`, one swipe moves at most one page. `@dragFree` lets swipes coast to wherever they stop, and the nearest page becomes the current one.
 
 Buttons, keys, indicators, rotation, and controllers animate the scroll position. A second press updates the destination while it is moving. Reduced motion makes those changes immediate.
+
+## Turning It Off
+
+`@disabled` turns the carousel off for now, like on wide screens where the same slides lay out as a grid. The parts drop their roles, slide labels and inline styles, every slide stays reachable, the viewport stops paging with keys and swipes, and Previous, Next, the indicators and the play toggle hide. Turn it back on and it measures the slides again and shows its page.
+
+```gts
+import { registerDestructor } from "@ember/destroyable"
+import type Owner from "@ember/owner"
+import Component from "@glimmer/component"
+import { tracked } from "@glimmer/tracking"
+import { Carousel } from "ember-ui-sdk/carousel"
+
+export default class FeaturedProducts extends Component {
+  @tracked isWide = false
+
+  constructor(owner: Owner, args: object) {
+    super(owner, args)
+    const query = matchMedia("(min-width: 768px)")
+    const update = () => (this.isWide = query.matches)
+    update()
+    query.addEventListener("change", update)
+    registerDestructor(this, () => query.removeEventListener("change", update))
+  }
+
+  <template>
+    <Carousel aria-label="Featured products" @disabled={{this.isWide}} as |c|>
+      {{! Viewport, slides and controls. }}
+    </Carousel>
+  </template>
+}
+```
 
 ## Custom Rendering
 
@@ -174,7 +207,7 @@ Change slides to see each slide and control describe its current state.
 
 Use `data-disabled` on Previous and Next at their end, `data-selected` on the current indicator, `data-active` on the current page's slides, `data-in-view` on slides in view, and `data-playing` and `data-paused` on the root.
 
-Slides size themselves: give them a `flex-basis` of 100% for one to a view or a third for three, and put the gap on the content, taking it out of each basis. The viewport writes the few styles scrolling needs inline: its overflow, `scroll-snap-type` and `overscroll-behavior`. Slides get `flex-shrink: 0` and their snap alignment. Hide the scrollbar with `scrollbar-width: none` if you like.
+Slides size themselves: give them a `flex-basis` of 100% for one to a view or a third for three, and put the gap on the content, taking it out of each basis. The viewport writes the few styles scrolling needs inline: its overflow, `scroll-snap-type` and `overscroll-behavior`. Slides get `flex-shrink: 0` and their snap alignment. The content is a flex row, or a column when vertical. To lay the slides out in a grid instead, set `--carousel-display: grid` on it. Hide the scrollbar with `scrollbar-width: none` if you like.
 
 Each part has a `data-slot`, such as `carousel-item`, and its state attributes are listed under [Data Attributes](https://ui-sdk.dev/docs/react/components/carousel#data-attributes).
 

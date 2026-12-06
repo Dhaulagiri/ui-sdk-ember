@@ -1,5 +1,27 @@
 # ember-ui-sdk
 
+## 0.3.1
+
+### Patch Changes
+
+- 6739731: Carousel takes `@disabled`, which turns it off for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.
+- 02d4b70: Depend on `@ui-sdk/core` 0.1.0-beta.17, which brings its fixes from beta.14 to beta.17. Tabs scroll a clicked or arrowed-to tab into view, an Alert Dialog marks its other Close parts disabled while a close action runs, and a Popover's form no longer submits the form around it. The agent bridge finds a step's component behind closed tabs, sections and pages, `query` takes `closed` and `from`, `act` takes a `signal`, and a value change a callback cancels now fails its step. The docs in `ember-ui-sdk/docs` cover these, and add a page on running the model on your server.
+- 6739731: Depend on `@ui-sdk/core` 0.1.0-beta.23, which brings its fixes from beta.14 to beta.23. The Tabs, Segmented Control and Navigation Menu indicators take `@followHover` and get `data-visible` once placed, and the query callbacks of Combobox, Select and Command report `details.composing` while an input method composes.
+- 182c5d1: Core's utilities have entries, as in the other ui-sdk packages: `ember-ui-sdk/color`, `ember-ui-sdk/date`, `ember-ui-sdk/gesture`, `ember-ui-sdk/history`, `ember-ui-sdk/image`, `ember-ui-sdk/number` and `ember-ui-sdk/text-match` re-export `@ui-sdk/core`'s.
+
+## 0.3.2
+
+### Patch Changes
+
+- 04dd566: A controlled `DateInput` or `TimeInput` takes a new `@value` without Ember's backtracking assertion in development builds. A part now reads a change it hears during a render, like the new value `syncOptions` hands over, once the render ends.
+
+## 0.3.1
+
+### Patch Changes
+
+- 2ba49cd: `ember-ui-sdk/primitive` exports `onInsert`, a modifier that calls back with its element once it is in the page. Tracked state the callback sets renders a microtask later, and a function it returns runs when the element leaves. The resizable docs now give panels `@id`, which a panel's saved layout and a controller look up, not an `id` attribute.
+- 2ba49cd: `TimeInput` takes `@min` and `@max`, like the time input in the other frameworks: a time outside them is invalid.
+
 ## 0.3.0
 
 ### Minor Changes

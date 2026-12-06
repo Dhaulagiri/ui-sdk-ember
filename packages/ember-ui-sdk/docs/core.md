@@ -37,7 +37,7 @@ The picker adds the connections between them, like moving focus from the search 
 
 The picker keeps state, like whether it's open, the search query and the focused icon. It has parts, like the button that opens it, the search field, the grid and each icon. A **primitive** puts that state, those parts and their behaviors together in one definition.
 
-You write the primitive once. Framework adapters render its parts in React, Vue, Svelte, Solid, Ember and Web Components. The behavior stays in `@ui-sdk/core`, and each adapter connects it to your framework.
+You write the primitive once. Framework adapters render its parts in React, Vue, Svelte, Solid, Ember, Web Components and Angular. The behavior stays in `@ui-sdk/core`, and each adapter connects it to your framework.
 
 The parts are unstyled. They expose attributes and CSS variables for styling. You can style them how you want.
 
@@ -634,7 +634,7 @@ The `agent` key tells [the agent bridge](./agents.md#custom-primitives) which ap
 agent: { actions: ["setValue", "clear"], closed: true },
 ```
 
-Put it last, after `slots`, so TypeScript has read the api by then. Without it, the bridge picks methods named like changes, such as `setValue` or `toggle`. [Your Own Components](./agents.md#your-own-components) shows a rating an agent can use, and every part of the key.
+Put it last, after `slots`, so TypeScript has read the api by then. Without it, the bridge picks methods named like changes, such as `setValue` or `toggle`. [The Agent Key](./agents.md#the-agent-key) shows a rating an agent can use, and every part of the key.
 
 ## Naming
 
@@ -8149,7 +8149,7 @@ These stubs don't exercise native popup or animation behavior. Use a browser for
 
 Paste one prompt into your agent and you're set up. Then pick where to go next.
 
-UI SDK is a library of behaviors, like popups, lists and typeahead, that your agent puts together into components. It works with React, Vue, Svelte, Solid, Ember and Web Components.
+UI SDK is a library of behaviors, like popups, lists and typeahead, that your agent puts together into components. It works with React, Vue, Svelte, Solid, Ember, Web Components and Angular.
 
 New here? The [Introduction](./core.md) shows how it all works.
 

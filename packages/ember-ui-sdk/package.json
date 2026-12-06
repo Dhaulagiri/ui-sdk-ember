@@ -1,6 +1,6 @@
 {
   "name": "ember-ui-sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "ui-sdk for Ember: keyboard, focus, popups and ARIA for your own Glimmer components.",
   "license": "Apache-2.0",
   "repository": {
@@ -60,17 +60,25 @@
       "types": "./declarations/collapsible.d.ts",
       "default": "./dist/collapsible.js"
     },
+    "./color": {
+      "types": "./declarations/color.d.ts",
+      "default": "./dist/color.js"
+    },
     "./color-picker": {
       "types": "./declarations/color-picker.d.ts",
       "default": "./dist/color-picker.js"
+    },
+    "./combobox": {
+      "types": "./declarations/combobox.d.ts",
+      "default": "./dist/combobox.js"
     },
     "./command": {
       "types": "./declarations/command.d.ts",
       "default": "./dist/command.js"
     },
-    "./combobox": {
-      "types": "./declarations/combobox.d.ts",
-      "default": "./dist/combobox.js"
+    "./date": {
+      "types": "./declarations/date.d.ts",
+      "default": "./dist/date.js"
     },
     "./date-input": {
       "types": "./declarations/date-input.d.ts",
@@ -96,9 +104,21 @@
       "types": "./declarations/file-input.d.ts",
       "default": "./dist/file-input.js"
     },
+    "./gesture": {
+      "types": "./declarations/gesture.d.ts",
+      "default": "./dist/gesture.js"
+    },
+    "./history": {
+      "types": "./declarations/history.d.ts",
+      "default": "./dist/history.js"
+    },
     "./hover-card": {
       "types": "./declarations/hover-card.d.ts",
       "default": "./dist/hover-card.js"
+    },
+    "./image": {
+      "types": "./declarations/image.d.ts",
+      "default": "./dist/image.js"
     },
     "./image-cropper": {
       "types": "./declarations/image-cropper.d.ts",
@@ -131,6 +151,10 @@
     "./navigation-menu": {
       "types": "./declarations/navigation-menu.d.ts",
       "default": "./dist/navigation-menu.js"
+    },
+    "./number": {
+      "types": "./declarations/number.d.ts",
+      "default": "./dist/number.js"
     },
     "./number-input": {
       "types": "./declarations/number-input.d.ts",
@@ -216,6 +240,10 @@
       "types": "./declarations/tabs.d.ts",
       "default": "./dist/tabs.js"
     },
+    "./text-match": {
+      "types": "./declarations/text-match.d.ts",
+      "default": "./dist/text-match.js"
+    },
     "./textarea": {
       "types": "./declarations/textarea.d.ts",
       "default": "./dist/textarea.js"
@@ -277,7 +305,7 @@
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",
-    "@ui-sdk/core": "^0.1.0-beta.13",
+    "@ui-sdk/core": "^0.1.0-beta.23",
     "decorator-transforms": "^2.4.0"
   },
   "peerDependencies": {

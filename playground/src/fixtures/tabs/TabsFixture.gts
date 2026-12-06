@@ -4,12 +4,13 @@ import Component from "@glimmer/component"
 import { tracked } from "@glimmer/tracking"
 import { createTabsController } from "@ui-sdk/core/tabs"
 import { Tabs } from "ember-ui-sdk/tabs"
-import { tabsOptions } from "tests/fixtures/page.ts"
+import { indicatorOptions, tabsOptions } from "tests/fixtures/page.ts"
 import { tabsFixture } from "tests/fixtures/tabs.ts"
 
 export default class TabsFixture extends Component {
   controller = createTabsController()
   options = tabsOptions()
+  indicator = indicatorOptions()
   @tracked action = ""
 
   onValueChange = (value: string | null, details: { cancel: () => void }) => {
@@ -41,7 +42,10 @@ export default class TabsFixture extends Component {
               @disabled={{tab.disabled}}
             >{{tab.label}}</t.Tab>
           {{/each}}
-          <t.Indicator class="indicator" />
+          <t.Indicator
+            class="indicator"
+            @followHover={{this.indicator.followHover}}
+          />
         </t.List>
         {{#each tabsFixture.tabs key="value" as |tab|}}
           <t.Panel

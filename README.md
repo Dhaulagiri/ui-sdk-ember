@@ -38,7 +38,7 @@ import { Tabs } from "ember-ui-sdk/tabs"
 </template>
 ```
 
-The root component yields its parts, so the names match the React, Vue, Svelte, Solid and web packages. See `packages/ember-ui-sdk/README.md` for the argument mapping and the primitives for your own components.
+The root component yields its parts, so the names match the React, Vue, Svelte, Solid, web and Angular packages. See `packages/ember-ui-sdk/README.md` for the argument mapping and the primitives for your own components.
 
 ## Testing
 
