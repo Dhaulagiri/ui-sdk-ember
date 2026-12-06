@@ -15,6 +15,8 @@ import SelectInput from "./select-input.gts"
 import SelectItem from "./select-item.gts"
 import SelectLabel from "./select-label.gts"
 import SelectList from "./select-list.gts"
+import SelectScrollDownArrow from "./select-scroll-down-arrow.gts"
+import SelectScrollUpArrow from "./select-scroll-up-arrow.gts"
 import SelectSelectAll from "./select-select-all.gts"
 import SelectItems from "./select-items.gts"
 import SelectSeparator from "./select-separator.gts"
@@ -89,6 +91,8 @@ class Select extends Component<{
         SelectAll=(component SelectSelectAll handle=this.handle)
         Status=(component SelectStatus handle=this.handle)
         Arrow=(component SelectArrow handle=this.handle)
+        ScrollUpArrow=(component SelectScrollUpArrow handle=this.handle)
+        ScrollDownArrow=(component SelectScrollDownArrow handle=this.handle)
       )
     }}
     <textarea {{this.formInput.modifier}}>{{this.formText}}</textarea>
