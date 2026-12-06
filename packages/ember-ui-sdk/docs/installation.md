@@ -2,7 +2,7 @@
 
 Install UI SDK in your Ember app.
 
-Start with an app using Ember 7 or newer, with template tag components in `.gts` files.
+Start with an app using Ember 5.12 or newer, with template tag components in `.gts` files.
 
 ## Install the Packages
 
@@ -43,22 +43,41 @@ Each [component page](./README.md) lists the parts a root yields.
 
 Components are unstyled, so you style them with your app's CSS or with Tailwind CSS. Every part sets a `data-slot`, such as `tabs-tab`, and its state as data attributes, such as `data-selected`.
 
-For a default look to start from, import `@ui-sdk/core/web.css` once, at the top of your app's entry:
+For a default look to start from, import `@ui-sdk/core/web.css` once, at the top of your app's entry, `app/app.ts`:
 
 ```ts
 import "@ui-sdk/core/web.css"
 ```
 
-With Tailwind CSS, import it in your global stylesheet instead, after Tailwind. `layer(components)` puts it above Tailwind's base styles, so they don't reset it, and below its utilities, so a class still wins:
+With Tailwind CSS, import it in your global stylesheet instead, after Tailwind. `layer(components)` puts it above Tailwind's base styles, so they don't reset it, and below its utilities, so a class still wins. Import `@ui-sdk/core/layer.css` above both, to declare the `ui-sdk` layer:
 
 ```css
-@layer ui-sdk;
-
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
 ```
 
 You can render your first component without setting up a provider or adding a portal root.
+
+## Set It Up with an Agent
+
+To have your agent create the app as well, or set up its styles and check the build, copy this prompt instead of the one in the [Introduction](./introduction.md):
+
+```text prompt
+Set up ui-sdk in this Ember project with Vite. It needs Ember 5.12 or newer, with template tag (.gts) components.
+If the folder is empty, create the project first: npx ember-cli@latest new my-app --directory . --typescript --skip-git
+
+1. Install ember-ui-sdk and @ui-sdk/core with the project's package manager. If a release-age policy blocks the install, stop and ask me instead of changing it.
+2. Import the default styles once at the app's entry, app/app.ts: import "@ui-sdk/core/web.css". If the app uses Tailwind CSS, start its global stylesheet with these lines instead, in place of its own @import "tailwindcss", so Tailwind's base styles don't reset them:
+   @import "@ui-sdk/core/layer.css";
+   @import "tailwindcss";
+   @import "@ui-sdk/core/web.css" layer(components);
+3. Add a note to AGENTS.md, creating it if needed: before using ui-sdk, follow the ui-sdk skill if it's installed, and read node_modules/ember-ui-sdk/docs/llms.txt. To build a new component, also search node_modules/ember-ui-sdk/docs/core.md by heading, and read rendering.md next to it.
+4. If you support skills, run: npx skills@latest add vercel-labs/ui --skill ui-sdk
+5. Run the project's build and make sure it passes.
+
+When you're done, ask me what I'd like to build.
+```
 
 ## Right to Left
 
