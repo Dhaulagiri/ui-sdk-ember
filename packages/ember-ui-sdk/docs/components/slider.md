@@ -446,6 +446,39 @@ const time = (minutes: number) =>
 
 Move either end of Opening hours. The thumbs stay at least four hours apart.
 
+## Thumb Alignment
+
+A thumb is centered on its value, so at the ends half of it hangs past the track. Set `@thumbAlignment="edge"` to keep it inside: at the minimum its start edge meets the start of the track, at the maximum its end edge meets the end, and its center moves evenly between. It's worked out in CSS with nothing measured, so the server's markup is already right. A press still puts the thumb's center under the pointer.
+
+```glimmer-ts title="edge.gts"
+import { Field } from "ember-ui-sdk/field"
+import { Slider } from "ember-ui-sdk/slider"
+
+<template>
+  <Field as |f|>
+    <Slider
+      @defaultValue={{0}}
+      @thumbAlignment="edge"
+      @field={{f.field}}
+      as |s|
+    >
+      <div data-slot="row">
+        <f.Label>Brightness</f.Label>
+        <s.Value />
+      </div>
+      <s.Control>
+        <s.Track>
+          <s.Indicator />
+          <s.Thumb />
+        </s.Track>
+      </s.Control>
+    </Slider>
+  </Field>
+</template>
+```
+
+Drag Brightness to either end. The thumb stops flush with the track.
+
 ## Format and Locale
 
 `@format` takes `Intl.NumberFormat` options, like `{ style: "currency", currency: "USD" }` or `{ style: "percent" }`, or a function of the value. It sets what `s.Value` shows and what screen readers announce for each thumb, while the value stays a plain number. `@locale` sets separators, digits and symbol placement. Without it, the slider uses the page's `lang`, or the browser's language, once the page is interactive. Server markup uses English until then, so it never disagrees with the client.
@@ -860,6 +893,7 @@ Options and callbacks are the same as below, as arguments: `@value`, `@onValueCh
 - `max?` (`number`): The highest value. When the steps from `min` don't land on it, the highest step below it is the end.
 - `step?` (`number`): How far one step moves, from `min`.
 - `largeStep?` (`number`): How far Page Up, Page Down and Shift with an arrow key move.
+- `thumbAlignment?` (`"center" | "edge"`): Where a thumb sits at the ends: `center` puts its center on the track's ends, `edge` keeps it inside the track. Defaults to `center`.
 - `minStepsBetweenThumbs?` (`number`): How many steps apart neighbouring thumbs stay. Thumbs never pass each other.
 - `orientation?` (`"horizontal" | "vertical"`): The slider's axis. Vertical sliders grow upward.
 - `disabled?` (`boolean`): Disables it like a native control: thumbs can't be focused or moved, and nothing is submitted.

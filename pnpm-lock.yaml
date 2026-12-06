@@ -42,8 +42,8 @@ importers:
         specifier: ^1.1.2
         version: 1.1.2
       '@ui-sdk/core':
-        specifier: ^0.1.0-beta.23
-        version: 0.1.0-beta.23
+        specifier: ^0.1.0-beta.24
+        version: 0.1.0-beta.24
       decorator-transforms:
         specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.13)
@@ -76,8 +76,8 @@ importers:
         specifier: ^1.11.0
         version: 1.11.0
       '@ui-sdk/core':
-        specifier: ^0.1.0-beta.23
-        version: 0.1.0-beta.23
+        specifier: ^0.1.0-beta.24
+        version: 0.1.0-beta.24
       decorator-transforms:
         specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.13)
@@ -134,8 +134,8 @@ importers:
         specifier: ^0.33.0
         version: 0.33.0
       '@ui-sdk/core':
-        specifier: ^0.1.0-beta.23
-        version: 0.1.0-beta.23
+        specifier: ^0.1.0-beta.24
+        version: 0.1.0-beta.24
       ember-source:
         specifier: ~7.4.0
         version: 7.4.0(@glimmer/component@2.2.1)
@@ -1459,8 +1459,8 @@ packages:
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
 
-  '@ui-sdk/core@0.1.0-beta.23':
-    resolution: {integrity: sha512-lf+hlu/5gijnjXsPL/VtTPTSzzoL18lSt4WJ9jfUg7xdU3QN4WH/AjXs/z6Vdp6+Ctg2gqpliAqidlJkYg8omg==}
+  '@ui-sdk/core@0.1.0-beta.24':
+    resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
 
   '@volar/kit@2.4.31':
     resolution: {integrity: sha512-pQgvegC28dfdNcs/iDNZVHkMs+dG7rpD9Aj+sNU2hildv1QuH7/MIoff/cSJW/IR25AGOeHWbJXWWFKDXXWtVw==}
@@ -4800,7 +4800,7 @@ snapshots:
 
   '@types/trusted-types@2.0.7': {}
 
-  '@ui-sdk/core@0.1.0-beta.23': {}
+  '@ui-sdk/core@0.1.0-beta.24': {}
 
   '@volar/kit@2.4.31(typescript@5.9.3)':
     dependencies:

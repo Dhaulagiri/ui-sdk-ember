@@ -1,6 +1,8 @@
 # ember-ui-sdk
 
-## 0.3.1
+## 0.3.1 (December 5)
+
+Published after 0.3.2, as 0.3.1 again: a stale `package.json` had set the version back to 0.3.0. These changes are newer than 0.3.2's.
 
 ### Patch Changes
 

@@ -138,7 +138,7 @@ Move through the slides. The progress bar follows the scroll position, and the c
 
 ## Controlled
 
-Pass `@page` and update it in `@onPageChange`, which also receives the reason. Pages count from 1. `@page` without a change handler is a starting value the carousel may change until you pass a new one.
+Pass `@page` and update it in `@onPageChange`, which also receives the reason. Pages count from 1. `@page` without a change handler is a starting value the carousel may change until you pass a new one. The root's state has `pageCount`, which is null until the slides are measured, and `canPrevious` and `canNext`, which say whether there's a page to go to.
 
 Every change carries a [reason](https://ui-sdk.dev/docs/react/components/carousel#reasons): `next-press` and `previous-press` for the parts, `item-press` for an indicator or a slide peeking in, `list-navigation` for arrow keys, `swipe` for a finger or a mouse drag, `scroll` for a wheel or trackpad, `timeout` for rotation and `imperative` from a controller. Call `details.cancel()` to stay on the page: a swipe or drag springs back. A controlled page that doesn't change scrolls back too.
 
@@ -151,6 +151,8 @@ Change the page. The console logs each page and the reason for the change.
 A controller, from `createCarouselController()`, pages the carousel from anywhere. Pass it as `@controller` to the carousel, and to `c.Previous`, `c.Next`, `c.IndicatorGroup` or `c.PlayToggle` placed outside it, like in a section header.
 
 `@drag={{false}}` turns off swiping and dragging, so only the parts, keys and controllers move it.
+
+The controller's `subscribe(listener)` calls `listener` whenever the carousel changes, and when it attaches or leaves, so the page, the page count and whether there's a page either way can show anywhere. Read them in the listener with `getPage()`, `getPageCount()`, `canPrevious()` and `canNext()`, and call the function `subscribe` returns when you're done.
 
 [carousel/controller](../../examples/components/carousel/ember/controller.gts)
 

@@ -79,6 +79,7 @@ export default class SliderFixture extends Component {
             @orientation={{this.options.orientation}}
             @disabled={{this.options.disabled}}
             @largeStep={{this.options.largeStep}}
+            @thumbAlignment={{this.options.thumbAlignment}}
             @locale={{this.options.locale}}
             @name={{this.f.volume.name}}
             @format={{this.options.volumeFormat}}
@@ -106,6 +107,7 @@ export default class SliderFixture extends Component {
             @orientation={{this.options.orientation}}
             @disabled={{this.options.disabled}}
             @largeStep={{this.options.largeStep}}
+            @thumbAlignment={{this.options.thumbAlignment}}
             @locale={{this.options.locale}}
             @name={{this.f.price.name}}
             @defaultValue={{this.options.price}}

@@ -222,9 +222,11 @@ Open Priority: Medium sits over the trigger. Close it, uncheck Align item with t
 
 Limit the content's height and allow vertical scrolling. `--available-height` tells you how much room the popup has; the highlighted item scrolls into view as you move with the keyboard.
 
+For a mouse, put `s.ScrollUpArrow` and `s.ScrollDownArrow` around the items in `s.List`. Resting the pointer on one scrolls the list that way, and each hides while the list can't scroll further, so short lists never show them.
+
 [select/scrollable](../../examples/components/select/ember/scrollable.gts)
 
-Open Time zone and move down with the arrow keys. The list scrolls to keep the highlighted option visible.
+Open Time zone and rest the pointer on the arrow at the bottom, or move down with the arrow keys. The list scrolls, and the arrow at the top appears.
 
 ## Invalid
 

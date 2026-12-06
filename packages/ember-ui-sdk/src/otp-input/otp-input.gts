@@ -15,7 +15,7 @@ import OTPInputSeparator from "./otp-input-separator.gts"
 import OTPInputSlot from "./otp-input-slot.gts"
 import OTPInputControl from "./otp-input-control.gts"
 
-/** The root: the slots, and the one real input over them. `@id`, `@autofocus` and the `@ariaLabel`, `@ariaLabelledby`, `@ariaDescribedby` and `@ariaInvalid` naming arguments go to that input. Yields its parts. */
+/** The root: the slots, and the one real input over them. `@id`, `@autofocus` and the field's aria arguments, like `@ariaLabel`, `@ariaInvalid` and `@ariaBusy`, go to that input. Yields its parts. */
 class OTPInput extends Component<{
   Element: HTMLDivElement
   Args: {
@@ -68,6 +68,14 @@ class OTPInput extends Component<{
     ariaDescribedby?: string
     /** Whether the code is invalid. */
     ariaInvalid?: boolean | "true" | "false"
+    /** Whether the code is being checked. */
+    ariaBusy?: boolean | "true" | "false"
+    /** Whether the code is required, for assistive technology. */
+    ariaRequired?: boolean | "true" | "false"
+    /** The id of the element with the code's error. */
+    ariaErrormessage?: string
+    /** The id of an element with more about the code. */
+    ariaDetails?: string
     /** Renders no element: bind your own with the yielded `part`. */
     render?: boolean
   }
@@ -87,6 +95,10 @@ class OTPInput extends Component<{
           | "ariaLabelledby"
           | "ariaDescribedby"
           | "ariaInvalid"
+          | "ariaBusy"
+          | "ariaRequired"
+          | "ariaErrormessage"
+          | "ariaDetails"
         >
       },
     ]
@@ -119,6 +131,10 @@ class OTPInput extends Component<{
           ariaLabelledby=@ariaLabelledby
           ariaDescribedby=@ariaDescribedby
           ariaInvalid=@ariaInvalid
+          ariaBusy=@ariaBusy
+          ariaRequired=@ariaRequired
+          ariaErrormessage=@ariaErrormessage
+          ariaDetails=@ariaDetails
         )
       )
       as |o|

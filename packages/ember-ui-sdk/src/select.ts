@@ -13,6 +13,8 @@ export { default as SelectItemIndicator } from "./select/select-item-indicator.g
 export { default as SelectItemText } from "./select/select-item-text.gts"
 export { default as SelectLabel } from "./select/select-label.gts"
 export { default as SelectList } from "./select/select-list.gts"
+export { default as SelectScrollDownArrow } from "./select/select-scroll-down-arrow.gts"
+export { default as SelectScrollUpArrow } from "./select/select-scroll-up-arrow.gts"
 export { default as SelectSelectAll } from "./select/select-select-all.gts"
 export { default as SelectSeparator } from "./select/select-separator.gts"
 export { default as SelectStatus } from "./select/select-status.gts"
@@ -52,6 +54,7 @@ export type {
   SelectPrimitive,
   SelectQueryChangeReason,
   SelectSelectAllState,
+  SelectSharedOptions,
   SelectStatusState,
   SelectTriggerProps,
   SelectTriggerState,

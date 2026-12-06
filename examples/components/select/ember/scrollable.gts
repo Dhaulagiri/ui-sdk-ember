@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from "lucide"
+import { Check, ChevronDown, ChevronUp } from "lucide"
 import { Field } from "ember-ui-sdk/field"
 import { Select } from "ember-ui-sdk/select"
 import { icon } from "../../../shared/ember/icon"
@@ -58,17 +58,21 @@ const timezones = [
         {{icon ChevronDown}}
       </s.Trigger>
       <s.Content>
-        {{#each timezones key="label" as |zone|}}
-          <s.Group as |group|>
-            <group.Label>{{zone.label}}</group.Label>
-            {{#each zone.items key="value" as |option|}}
-              <group.Item @value={{option.value}} as |item|>
-                {{option.label}}
-                <item.Indicator>{{icon Check}}</item.Indicator>
-              </group.Item>
-            {{/each}}
-          </s.Group>
-        {{/each}}
+        <s.ScrollUpArrow>{{icon ChevronUp}}</s.ScrollUpArrow>
+        <s.List>
+          {{#each timezones key="label" as |zone|}}
+            <s.Group as |group|>
+              <group.Label>{{zone.label}}</group.Label>
+              {{#each zone.items key="value" as |option|}}
+                <group.Item @value={{option.value}} as |item|>
+                  {{option.label}}
+                  <item.Indicator>{{icon Check}}</item.Indicator>
+                </group.Item>
+              {{/each}}
+            </s.Group>
+          {{/each}}
+        </s.List>
+        <s.ScrollDownArrow>{{icon ChevronDown}}</s.ScrollDownArrow>
       </s.Content>
     </Select>
   </Field>
