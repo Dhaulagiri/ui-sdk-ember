@@ -74,3 +74,4 @@ Start with [llms.txt](./llms.txt): how the components fit together, then an inde
 
 - [Introduction](./introduction.md): Use unstyled Ember components with keyboard, focus, and screen reader support built in.
 - [Installation](./installation.md): Install UI SDK in your Ember app.
+- [Rendering Primitives](./rendering.md): Turn a Core primitive into Ember components with createParts.
