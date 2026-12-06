@@ -165,7 +165,17 @@ Hover Archive, then move away. The tooltip grows out of the button and fades, an
 
 `@delay` is how long the pointer rests on the trigger before the tooltip opens, 600 milliseconds by default. `@closeDelay` is how long it stays once the pointer leaves the trigger and the tooltip, 0 by default. Keyboard focus opens it at once.
 
-Tooltips group without a provider. Once one is open, or was a moment ago, hovering the next opens it at once, and only one is open at a time, so moving along a toolbar reads like one tooltip that follows the pointer. A tooltip that opened at once gets `data-instant`, so it can skip its animation.
+Tooltips group without a provider. Once one is open, or closed less than 400 milliseconds ago, hovering the next opens it at once, and only one is open at a time, so moving along a toolbar reads like one tooltip that follows the pointer. A tooltip that opened at once gets `data-instant`, so it can skip its animation.
+
+There's no provider for a shared delay either. To give every tooltip in your app the same delay, set it once in a component of your own that renders `Tooltip`, and use that everywhere. Pass on any other arguments it needs, like `@disabled`:
+
+```gts
+import { Tooltip } from "ember-ui-sdk/tooltip"
+
+<template>
+  <Tooltip @delay={{300}} @disabled={{@disabled}} as |t|>{{yield t}}</Tooltip>
+</template>
+```
 
 `@disabled={{true}}` stops a tooltip from opening, while its trigger keeps working.
 

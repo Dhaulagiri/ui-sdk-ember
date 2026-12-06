@@ -450,7 +450,7 @@ Each part has a `data-slot`, such as `otp-input-slot`, and its state attributes 
 
 ## API Reference
 
-Options and callbacks are the same as below, as arguments, such as `@value` and `@onValueChange`. `id`, `autofocus`, `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-invalid` go to the input.
+Options and callbacks are the same as below, as arguments, such as `@value` and `@onValueChange`. `id`, `autofocus`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `aria-required`, `aria-errormessage` and `aria-details` go to the input.
 
 ### OTPInput
 

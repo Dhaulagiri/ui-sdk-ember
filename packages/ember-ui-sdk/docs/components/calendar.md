@@ -549,7 +549,7 @@ Choose a month or a year from the selects. The calendar follows, and the arrow k
 
 ## Language
 
-`@locale` controls month names, weekday headers, and full date labels. If you omit it, Calendar reads the surrounding page’s `lang` after it mounts, with the browser’s language as a fallback. The initial server and client render use English, so they always match. The first weekday follows the locale, and so changes after mount too, unless `@weekStartsOn` sets it. `@weekdayFormat` accepts `"narrow"`, `"short"`, or `"long"`.
+`@locale` controls month names, weekday headers, and full date labels. If you omit it, Calendar reads the surrounding page’s `lang` after it mounts, with the browser’s language as a fallback. The initial server and client render use English, so they always match. The first weekday follows the locale, and so changes after mount too, unless `@weekStartsOn` sets it. `@weekdayFormat` accepts `"narrow"`, `"short"`, `"long"`, or `"two-letter"`.
 
 Previous and Next are named "Previous month" and "Next month". Pass `aria-label` to name them in another language. Dates remain Gregorian. Localized year systems, such as Buddhist or Japanese era years, can still appear in the labels.
 
@@ -584,19 +584,19 @@ Move through the calendar. Month names, weekday headers, and full date labels ar
 
 ## Name Formats
 
-Set `@weekdayFormat` for the weekday headers and `@monthFormat` for the heading and the month select. Both take `"narrow"`, `"short"` or `"long"`, and follow the calendar's locale. Screen readers still hear full names: the grid and each day keep their long labels.
+Set `@weekdayFormat` for the weekday headers and `@monthFormat` for the heading and the month select. Both take `"narrow"`, `"short"` or `"long"`, and follow the calendar's locale. Weekdays also take `"two-letter"`, like Su and Mo, which fits a compact calendar. Where two letters would repeat, like in languages whose short names all start the same, it shows the short names instead. Screen readers still hear full names: the grid and each day keep their long labels. For any other label, give the weekday part a block of its own, which gets its state with the `label` and the full `name`.
 
 ```glimmer-ts title="formats.gts"
 import { ChevronLeft, ChevronRight } from "lucide"
 import { Calendar } from "ember-ui-sdk/calendar"
-import { icon } from "./icon"
+import { icon } from "../../../shared/ember/icon"
 
 <template>
   <Calendar
     @months={{2}}
     @pageBy="page"
     @defaultValue="2026-10-16"
-    @weekdayFormat="narrow"
+    @weekdayFormat="two-letter"
     @monthFormat="short"
     as |c|
   >
@@ -623,7 +623,7 @@ function icon(node: IconNode) {
 export { icon }
 ```
 
-The weekday headers are narrow and the heading uses short month names: Oct – Nov 2026.
+The weekday headers use two letters and the heading uses short month names: Oct – Nov 2026.
 
 ## Custom Days
 
@@ -1165,7 +1165,7 @@ Pass the root's options as `@` arguments.
 - `pageBy?` (`"month" | "page"`): Whether Previous, Next and keys turn one month, or all the months shown.
 - `locale?` (`string`): The language of the names and labels. Defaults to the page's `lang`, then the browser's.
 - `weekStartsOn?` (`number`): The first day of the week, 0 for Sunday. Defaults to the locale's.
-- `weekdayFormat?` (`"long" | "narrow" | "short"`): How weekday headers are written.
+- `weekdayFormat?` (`"long" | "narrow" | "short" | "two-letter"`): How weekday headers are written.
 - `monthFormat?` (`"long" | "narrow" | "short"`): How month names are written, in the heading and the month select.
 - `fixedWeeks?` (`boolean`): Whether every month shows six weeks, so the calendar doesn't change height.
 - `showOutsideDays?` (`boolean`): Whether the days of the months before and after show at the edges.

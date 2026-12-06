@@ -1161,11 +1161,13 @@ Open Priority: Medium sits over the trigger. Close it, uncheck Align item with t
 
 Limit the content's height and allow vertical scrolling. `--available-height` tells you how much room the popup has; the highlighted item scrolls into view as you move with the keyboard.
 
+For a mouse, put `s.ScrollUpArrow` and `s.ScrollDownArrow` around the items in `s.List`. Resting the pointer on one scrolls the list that way, and each hides while the list can't scroll further, so short lists never show them.
+
 ```glimmer-ts title="scrollable.gts"
-import { Check, ChevronDown } from "lucide"
+import { Check, ChevronDown, ChevronUp } from "lucide"
 import { Field } from "ember-ui-sdk/field"
 import { Select } from "ember-ui-sdk/select"
-import { icon } from "./icon"
+import { icon } from "../../../shared/ember/icon"
 
 const timezones = [
   {
@@ -1222,17 +1224,21 @@ const timezones = [
         {{icon ChevronDown}}
       </s.Trigger>
       <s.Content>
-        {{#each timezones key="label" as |zone|}}
-          <s.Group as |group|>
-            <group.Label>{{zone.label}}</group.Label>
-            {{#each zone.items key="value" as |option|}}
-              <group.Item @value={{option.value}} as |item|>
-                {{option.label}}
-                <item.Indicator>{{icon Check}}</item.Indicator>
-              </group.Item>
-            {{/each}}
-          </s.Group>
-        {{/each}}
+        <s.ScrollUpArrow>{{icon ChevronUp}}</s.ScrollUpArrow>
+        <s.List>
+          {{#each timezones key="label" as |zone|}}
+            <s.Group as |group|>
+              <group.Label>{{zone.label}}</group.Label>
+              {{#each zone.items key="value" as |option|}}
+                <group.Item @value={{option.value}} as |item|>
+                  {{option.label}}
+                  <item.Indicator>{{icon Check}}</item.Indicator>
+                </group.Item>
+              {{/each}}
+            </s.Group>
+          {{/each}}
+        </s.List>
+        <s.ScrollDownArrow>{{icon ChevronDown}}</s.ScrollDownArrow>
       </s.Content>
     </Select>
   </Field>
@@ -1249,7 +1255,7 @@ function icon(node: IconNode) {
 export { icon }
 ```
 
-Open Time zone and move down with the arrow keys. The list scrolls to keep the highlighted option visible.
+Open Time zone and rest the pointer on the arrow at the bottom, or move down with the arrow keys. The list scrolls, and the arrow at the top appears.
 
 ## Invalid
 

@@ -150,7 +150,7 @@ Each part has a `data-slot`, such as `otp-input-slot`, and its state attributes 
 
 The tables of options, state, data attributes, CSS variables and tested behavior are the same in every framework, with options passed as `@arguments` in Ember. See the [otp-input reference](https://ui-sdk.dev/docs/react/components/otp-input) in the upstream docs.
 
-Options and callbacks are passed as arguments, such as `@value` and `@onValueChange`. `id`, `autofocus`, `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-invalid` go to the input.
+Options and callbacks are passed as arguments, such as `@value` and `@onValueChange`. `id`, `autofocus`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `aria-required`, `aria-errormessage` and `aria-details` go to the input.
 
 ### Controller
 
