@@ -20,7 +20,9 @@ import config from "test-app/config/environment"
 import { Tabs } from "ember-ui-sdk/tabs"
 import { Dialog } from "ember-ui-sdk/dialog"
 import { Combobox } from "ember-ui-sdk/combobox"
+import { Checkbox, CheckboxGroup } from "ember-ui-sdk/checkbox"
 import { DateInput } from "ember-ui-sdk/date-input"
+import { DatePicker } from "ember-ui-sdk/date-picker"
 import { Field } from "ember-ui-sdk/field"
 import * as primitive from "ember-ui-sdk/primitive"
 
@@ -237,5 +239,57 @@ module("Integration | packed addon", function (hooks) {
     state.value = "2027-01-15"
     await settled()
     assert.dom('input[type="hidden"]').hasValue("2027-01-15")
+  })
+  // Parts that mount from state re-render only if the addon's tracked state is
+  // the app's: a second @glimmer/tracking leaves them out while attributes update.
+  test("a checkbox indicator mounts once checked, in a group and alone", async function (assert) {
+    class State {
+      @tracked value = []
+    }
+    const state = new State()
+    const update = (value) => {
+      state.value = value
+    }
+    await render(
+      precompileTemplate(
+        `<CheckboxGroup @value={{state.value}} @onValueChange={{update}} aria-label="Fruit" as |g|>
+          <g.Checkbox @value="apple" id="grouped" as |c|><c.Indicator>✓</c.Indicator></g.Checkbox>
+        </CheckboxGroup>
+        <Checkbox id="alone" aria-label="Alone" as |c|><c.Indicator>✓</c.Indicator></Checkbox>`,
+        {
+          strictMode: true,
+          scope: () => ({ Checkbox, CheckboxGroup, state, update }),
+        }
+      )
+    )
+    assert.dom('[data-slot="checkbox-indicator"]').doesNotExist()
+    await click("#grouped")
+    assert.deepEqual(state.value, ["apple"])
+    assert.dom("#grouped").hasAttribute("aria-checked", "true")
+    assert.dom('#grouped [data-slot="checkbox-indicator"]').exists()
+    await click("#alone")
+    assert.dom('#alone [data-slot="checkbox-indicator"]').exists()
+  })
+
+  test("a date picker renders its content when opened", async function (assert) {
+    await render(
+      precompileTemplate(
+        `<DatePicker @defaultValue="2026-12-07" as |dp|>
+          <dp.Input aria-label="Date" />
+          <dp.Trigger aria-label="Choose date" />
+          <dp.Content>
+            <dp.Heading />
+            <dp.Grid />
+          </dp.Content>
+        </DatePicker>`,
+        { strictMode: true, scope: () => ({ DatePicker }) }
+      )
+    )
+    assert.dom('[data-slot="date-picker-content"]', document).doesNotExist()
+    await click('[data-slot="date-picker-trigger"]')
+    await waitUntil(() =>
+      document.querySelector('[data-slot="date-picker-content"]')
+    )
+    assert.dom('[data-slot="date-picker-content"]', document).exists()
   })
 })
