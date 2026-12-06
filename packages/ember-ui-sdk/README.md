@@ -23,7 +23,7 @@ import { Tabs } from "ember-ui-sdk/tabs"
 
 ## Requirements
 
-- `ember-source` 7, `@glimmer/component` and `@glimmer/tracking` as peers. `@ui-sdk/core` is a dependency.
+- `ember-source` 7 and `@glimmer/component` as peers. `@glimmer/tracking` comes from `ember-source`; don't install the npm package of that name for this addon. `@ui-sdk/core` is a dependency.
 - A standard Ember addon build, such as Embroider with Vite. The v2 addon ships JavaScript and declarations. Portable templates use Ember's standard template-compilation API; no dependency `.gts`, TypeScript or decorator loaders are required.
 - For template typechecking, use the `@glint/template` version required by your `@glint/ember-tsc`.
 

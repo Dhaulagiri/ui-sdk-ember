@@ -16,7 +16,7 @@ Each component has its own entry point, like `ember-ui-sdk/tabs`, so an app only
 
 ## Requirements
 
-- Ember 5.12 or newer (`ember-source` 5.12, 6.x or 7.x), with `@glimmer/component` and `@glimmer/tracking` installed.
+- Ember 5.12 or newer (`ember-source` 5.12, 6.x or 7.x), with `@glimmer/component` installed.
 - A standard Ember addon build, such as Embroider with Vite. The package ships JavaScript and declarations, not `.gts` or TypeScript source. Its portable templates use Ember's standard template-compilation API; no package-specific source loaders are needed.
 - For template typechecking, use the `@glint/template` version required by your `@glint/ember-tsc` version.
 - Node 24.
