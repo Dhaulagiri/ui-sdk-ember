@@ -36,6 +36,8 @@ class Slider extends Component<{
     minStepsBetweenThumbs?: number
     /** The slider's axis. Vertical sliders grow upward. */
     orientation?: "horizontal" | "vertical"
+    /** Where a thumb sits at the ends: `center` puts its center on the track's ends, `edge` keeps it inside the track. */
+    thumbAlignment?: "center" | "edge"
     /** Disables it like a native control. */
     disabled?: boolean
     /** Keeps it focusable and submitted, but stops changes. */
